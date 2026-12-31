@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cestas&amp;Poesias · Floricultura e presentes em Hortolândia</title>
+<meta name="description" content="Buquês, cestas de café da manhã e caixas de presente na Av. Brasil, 554, Jardim Amanda, Hortolândia. Escolha e peça pelo WhatsApp.">
+<meta name="theme-color" content="#a01452">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elsie:wght@400;900&family=Elsie+Swash+Caps:wght@900&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{
+ --mag:#a01452;--mag-d:#7d0d3f;--ink:#1c0a12;--ink-2:#2b1320;--petal:#f9dbe5;--paper:#fff7f8;
+ --gold:#d9b26a;--sun:#f4b516;--mute:#5d3b4a;--line:#e9bccb;
+ --disp:"Elsie",Georgia,serif;--swash:"Elsie Swash Caps","Elsie",serif;--txt:"Kantumruy Pro",system-ui,sans-serif;
+ --pad:clamp(20px,5vw,72px);--max:1240px;--sec:clamp(72px,10vw,140px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--txt);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+::selection{background:var(--mag);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:56ch;color:var(--mute)}
+
+/* botões: retângulo de etiqueta, nada de pílula */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:3px;
+ font:600 1rem/1 var(--txt);text-decoration:none;letter-spacing:.01em;border:2px solid transparent}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--mag-d)}
+.btn-paper{background:#fff;color:var(--mag)}.btn-paper:hover{background:var(--petal)}
+.btn-line{border-color:currentColor;color:#fff;background:transparent}.btn-line:hover{background:rgba(255,255,255,.12)}
+.btn-mag{background:var(--mag);color:#fff}.btn-mag:hover{background:var(--mag-d)}
+
+/* etiqueta preta: a do buquê real ("Feito pra você...") */
+.tag{position:absolute;z-index:2;display:inline-block;background:var(--ink);color:#fff;font:400 1.05rem/1 var(--disp);
+ padding:13px 18px 12px;box-shadow:0 10px 24px -10px rgba(28,10,18,.55);transform:rotate(-4deg);white-space:nowrap}
+.tag::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);pointer-events:none}
+.tag::after{content:"";position:absolute;left:-9px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* fita preta de borda dourada: a do buquê de girassol */
+.fita{height:16px;background:var(--ink);position:relative}
+.fita::before,.fita::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--gold)}
+.fita::before{top:3px}.fita::after{bottom:3px}
+
+/* topo */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,247,248,.94);backdrop-filter:saturate(1.3) blur(8px);-webkit-backdrop-filter:saturate(1.3) blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.marca{text-decoration:none;color:var(--mag);display:flex;flex-direction:column;line-height:1}
+.marca b{font:900 clamp(1.45rem,4.6vw,1.8rem)/1 var(--disp);letter-spacing:-.01em}
+.marca b i{font-style:normal;font-family:var(--swash);margin:0 .03em}
+.marca small{font:500 .68rem/1 var(--txt);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.bar nav{display:none;gap:28px}
+.bar nav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a:hover,.bar nav a[aria-current]{border-color:var(--mag)}
+.bar .btn{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;font-size:.92rem;white-space:nowrap}
+.marca small{white-space:nowrap}
+@media (max-width:560px){.bar .btn .m{display:none}.marca small{letter-spacing:.14em}}
+@media (min-width:980px){.bar nav{display:flex}}
+
+.hero{background:var(--mag);color:#fff;display:grid;grid-template-columns:minmax(0,1fr)}
+.hero-foto{position:relative;aspect-ratio:4/4.3;overflow:hidden}
+.hero-foto img{object-position:50% 38%}
+.hero-foto .tag{left:24px;bottom:22px;font-size:1.15rem}
+.hero-txt{padding:40px var(--pad) 56px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.9rem,11.5vw,6rem);line-height:.96;max-width:9.5ch}
+.hero h1 em{font-style:normal;color:#ffd0df}
+.hero p{margin-top:22px;font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:44ch;color:#ffe6ee}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.nota{display:flex;align-items:center;gap:12px;margin-top:30px;font-size:.95rem;color:#ffe6ee}
+.nota strong{font:900 2rem/1 var(--disp);color:#fff}
+.nota .est{color:var(--sun);letter-spacing:2px;font-size:1.05rem}
+@media (min-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 68px),860px)}
+ .hero-foto{order:2;aspect-ratio:auto;min-height:100%}
+ .hero-txt{padding:56px clamp(32px,5vw,80px) 64px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+ .hero-foto .tag{left:auto;right:40px;bottom:40px}
+}
+
+/* fatos na fita */
+.fatos{background:var(--ink);color:#fff}
+.fatos ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(217,178,106,.35)}
+.fatos li{background:var(--ink);padding:22px 18px;display:flex;flex-direction:column;gap:4px}
+.fatos b{font:900 1.35rem/1.1 var(--disp);color:#fff}
+.fatos span{font-size:.9rem;color:#e9cfa0}
+@media (min-width:900px){.fatos ul{grid-template-columns:repeat(4,minmax(0,1fr))}.fatos li{padding:28px 30px}}
+
+/* buquês: linhas alternadas */
+.sec{padding:var(--sec) 0}
+.cab{display:grid;gap:18px;margin-bottom:clamp(40px,6vw,80px)}
+@media (min-width:900px){.cab{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:60px}}
+.flor{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.flor+.flor{margin-top:clamp(64px,9vw,120px)}
+.flor .ft{position:relative}
+.flor .pic{aspect-ratio:4/5;background:var(--petal)}
+.flor .ft .tag{right:18px;top:-14px}
+.flor h3{font-size:clamp(2.2rem,5.4vw,3.8rem);color:var(--mag)}
+.verso{font:400 clamp(1.3rem,2.4vw,1.75rem)/1.3 var(--disp);margin-top:14px;color:var(--ink)}
+.flor p.d{margin-top:16px;color:var(--mute);max-width:46ch}
+.flor .btn{margin-top:26px}
+.n{font:900 1rem/1 var(--disp);color:var(--mag);display:block;margin-bottom:14px;letter-spacing:.04em}
+@media (min-width:900px){
+ .flor{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px)}
+ .flor:nth-child(even) .ft{order:2}
+ .flor .pic{aspect-ratio:5/6}
+}
+
+/* frase */
+.frase{background:var(--ink);color:#fff;padding:clamp(80px,11vw,150px) 0;position:relative}
+.frase p{font:400 clamp(2rem,5.2vw,4.1rem)/1.14 var(--disp);max-width:22ch;text-wrap:balance}
+.frase p::first-line{color:#fff}
+.frase small{display:block;margin-top:34px;font-size:.95rem;color:#e9cfa0;letter-spacing:.04em}
+
+/* cestas e caixas: grade em papel rosa */
+.cestas{background:var(--petal)}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,56px) clamp(20px,3vw,40px)}
+.cx{display:flex;flex-direction:column}
+.cx .ft{position:relative}
+.cx .pic{aspect-ratio:1/1;background:#fff}
+.cx .ft .tag{left:22px;bottom:-16px}
+.cx h3{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:34px;color:var(--ink)}
+.cx p{margin-top:10px;color:var(--mute);max-width:44ch}
+.cx .btn{margin-top:20px;align-self:flex-start}
+@media (min-width:760px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.cx:nth-child(2){margin-top:90px}.cx:nth-child(4){margin-top:90px}}
+
+/* a loja */
+.loja{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.loja-fotos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.loja-fotos .pic{aspect-ratio:4/5}
+.loja-fotos .pic:last-child{margin-top:56px}
+.loja-txt p{margin-top:20px;color:var(--mute);max-width:46ch}
+.passos{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.passos li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.passos b{font:900 1.3rem/1.3 var(--disp);color:var(--mag)}
+.loja-txt .btn{margin-top:30px}
+@media (min-width:900px){.loja{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+
+/* de perto */
+.perto{background:var(--ink);color:#fff}
+.perto h2{color:#fff}
+.perto .lede{color:#f2d9e2}
+.mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(170px,22vw,300px);gap:10px}
+.mosaico .pic{height:100%}
+.mosaico .a{grid-column:span 2;grid-row:span 2}
+.mosaico .d{grid-column:span 2}
+@media (min-width:900px){.mosaico{grid-template-columns:repeat(4,minmax(0,1fr))}.mosaico .e,.mosaico .f{grid-column:span 2}}
+.mosaico .pic{overflow:hidden}
+.mosaico img{transition:transform .6s var(--ease-out)}
+.mosaico .pic:hover img{transform:scale(1.03)}
+
+/* depoimentos */
+.dep-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,6vw,72px)}
+.selo{display:flex;align-items:center;gap:14px}
+.selo strong{font:900 clamp(3.4rem,8vw,5.4rem)/.9 var(--disp);color:var(--mag)}
+.selo span{font-size:.95rem;color:var(--mute);line-height:1.4}
+.selo .est{color:#b07800;letter-spacing:2px}
+.deps{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.dep{background:#fff;border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:18px}
+.dep blockquote{font-size:1.02rem;line-height:1.6}
+.dep cite{font-style:normal;font-weight:600;font-size:.92rem;color:var(--mag)}
+.dep cite span{font-weight:400;color:var(--mute)}
+.dep.big{background:var(--mag);border-color:var(--mag);color:#fff}
+.dep.big blockquote{font:400 clamp(1.3rem,2.2vw,1.65rem)/1.38 var(--disp)}
+.dep.big cite{color:#fff}.dep.big cite span{color:#ffe0ea}
+@media (min-width:900px){.deps{grid-template-columns:repeat(3,minmax(0,1fr))}.dep.big{grid-column:span 2;grid-row:span 2;padding:48px}}
+
+/* monte o pedido */
+.pedido{background:var(--petal)}
+.ped{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media (min-width:900px){.ped{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+form[data-pedido]{background:#fff;padding:clamp(24px,4vw,44px);position:relative;border-top:16px solid var(--ink);box-shadow:0 24px 50px -30px rgba(28,10,18,.4)}
+form[data-pedido]::before{content:"";position:absolute;left:0;right:0;top:-13px;height:2px;background:var(--gold);box-shadow:0 8px 0 var(--gold)}
+fieldset{border:0}
+legend{font:900 1.6rem/1.1 var(--disp);margin-bottom:18px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops label{display:flex;align-items:center;padding:12px 14px;border:1.5px solid var(--line);font-weight:500;font-size:.95rem;line-height:1.3;background:var(--paper);color:var(--ink)}
+.ops label:hover{border-color:var(--mag)}
+.ops label:has(input[type=checkbox]:checked){background:var(--mag);border-color:var(--mag);color:#fff}
+.ops label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.det{display:block;margin:22px 0 8px;font-weight:600;font-size:.95rem}
+form input[type=text]{border:1.5px solid var(--line);padding:12px 14px;font-family:var(--txt);background:var(--paper);color:var(--ink);border-radius:0}
+form input[type=text]:focus{outline:3px solid var(--sun);outline-offset:1px}
+[data-msg]{margin:22px 0;padding:18px;background:var(--paper);border:1px dashed var(--mag);font-size:.95rem;color:var(--ink)}
+form .btn{width:100%}
+
+/* dúvidas */
+.duv{max-width:880px}
+.duv details{border-bottom:1px solid var(--line)}
+.duv details:first-of-type{border-top:1px solid var(--line)}
+.duv summary{font:900 clamp(1.2rem,2.2vw,1.5rem)/1.25 var(--disp);padding:20px 0}
+.duv summary::after{color:var(--mag)}
+.duv details p{padding:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* onde fica */
+.onde{background:var(--mag);color:#fff;overflow:hidden}
+.rua{font:900 clamp(3.4rem,13.5vw,11rem)/.9 var(--disp);letter-spacing:-.02em;color:#fff}
+.rua span{display:block;color:#ffc2d6}
+.onde-g{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:clamp(40px,6vw,72px)}
+@media (min-width:900px){.onde-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}}
+.onde p{color:#ffe6ee;max-width:42ch}
+.horas{list-style:none}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.28);font-variant-numeric:tabular-nums}
+.horas li span:first-child{font-weight:600}
+.onde .cta{margin-top:28px}
+
+footer{background:var(--ink);color:#f2d9e2;padding:48px 0 calc(48px + 88px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+footer .marca{color:#fff}footer .marca small{color:#e9cfa0}
+footer a{color:#fff}
+footer p{font-size:.92rem}
+
+/* botão fixo do celular: só depois de rolar */
+.fixo{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;transform:translateY(190%);transition:transform .35s var(--ease-out);box-shadow:0 14px 30px -12px rgba(28,10,18,.6)}
+.fixo.on{transform:none}
+@media (min-width:900px){.fixo{left:auto;right:28px;width:auto}footer{padding-bottom:48px}}
+@media (prefers-reduced-motion:reduce){.fixo{transition:none}.mosaico img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="marca" href="#topo" aria-label="Cestas e Poesias, início"><b>Cestas<i>&amp;</i>Poesias</b><small>Floricultura · Presentes</small></a>
+  <nav aria-label="Seções"><a href="#buques">Buquês</a><a href="#cestas">Cestas e caixas</a><a href="#loja">A loja</a><a href="#pedido">Monte o pedido</a><a href="#onde">Onde fica</a></nav>
+  <a class="btn btn-mag" data-btn data-botao-topo data-wa="Oi! Vim pelo site da Cestas&Poesias e quero fazer um pedido." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir<span class="m"> no WhatsApp</span></a>
+ </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+ <div class="hero-foto"><img src="img/hero.jpg" alt="Buquê de lírios cor-de-rosa com mosquitinho, embrulhado em papel rosa com laço" width="1125" height="1500" fetchpriority="high"><span class="tag" data-abre="5">Feito pra você...</span></div>
+ <div class="hero-txt">
+  <h1 data-abre="0">Pra quem merece <em>flores</em> hoje.</h1>
+  <p data-abre="1">Buquês, cestas de café da manhã e caixas de presente montados na loja da Av. Brasil, no Jardim Amanda, em Hortolândia. Escolha aqui e peça pelo WhatsApp.</p>
+  <div class="cta" data-cta-topo data-abre="2">
+   <a class="btn btn-paper" data-btn data-wa="Oi! Vim pelo site da Cestas&Poesias e quero fazer um pedido." href="https://wa.me/5519996826159" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Pedir no WhatsApp</a>
+   <a class="btn btn-line" data-btn href="#buques">Ver os presentes</a>
+  </div>
+  <div class="nota" data-abre="3"><strong>4,9</strong><span><span class="est" aria-hidden="true">★★★★★</span><br>113 avaliações no Google</span></div>
+ </div>
+</section>
+
+<div class="fatos" aria-label="Em resumo">
+ <div class="fita" aria-hidden="true"></div>
+ <ul>
+  <li><b>Todo dia</b><span>aberto de segunda a domingo</span></li>
+  <li><b>Buquês</b><span>rosas, lírios e girassóis</span></li>
+  <li><b>Cestas</b><span>café da manhã e frutas</span></li>
+  <li><b>Av. Brasil, 554</b><span>Jardim Amanda, Hortolândia</span></li>
+ </ul>
+</div>
+
+<section class="sec" id="buques">
+ <div class="wrap">
+  <div class="cab">
+   <h2>Buquês pra dizer o que fica difícil de falar.</h2>
+   <p class="lede">Cada um sai da loja embrulhado, com laço e etiqueta. Toque em pedir e a conversa já abre com o nome do buquê.</p>
+  </div>
+
+  <article class="flor">
+   <div class="ft" data-entra="foto"><div class="pic"><img src="img/f4.jpg" alt="Buquê de rosas cor-de-rosa com alstroemérias e lisianthus em papel rosa" width="1050" height="1400" loading="lazy"></div><span class="tag">Rosas pra você</span></div>
+   <div>
+    <h3>Buquê de rosas</h3>
+    <p class="verso">Pro aniversário, pro pedido de desculpas, pro "lembrei de você".</p>
+    <p class="d">Rosas cor-de-rosa com alstroemérias e flores miúdas, embrulhadas em papel rosa com laço furta-cor.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site o buquê de rosas e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir este buquê</a>
+   </div>
+  </article>
+
+  <article class="flor">
+   <div class="ft" data-entra="foto"><div class="pic"><img src="img/f1.jpg" alt="Buquê de girassóis com solidago amarelo em papel kraft" width="1050" height="1400" loading="lazy"></div><span class="tag">Girassóis pra você</span></div>
+   <div>
+    <h3>Buquê de girassóis</h3>
+    <p class="verso">Pra quem precisa de um dia mais claro.</p>
+    <p class="d">Girassóis com solidago e mosquitinho, em papel kraft estampado e fita marrom.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site o buquê de girassóis e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir este buquê</a>
+   </div>
+  </article>
+
+  <article class="flor">
+   <div class="ft" data-entra="foto"><div class="pic"><img src="img/buque-cima.jpg" alt="Lírios cor-de-rosa com mosquitinho de perto" width="1000" height="820" loading="lazy" style="object-position:40% 50%"></div><span class="tag">Lírios pra você</span></div>
+   <div>
+    <h3>Buquê de lírios</h3>
+    <p class="verso">Delicado como quem recebe.</p>
+    <p class="d">Lírios cor-de-rosa com mosquitinho, em papel rendado e laço rosa.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site o buquê de lírios e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir este buquê</a>
+   </div>
+  </article>
+
+  <article class="flor">
+   <div class="ft" data-entra="foto"><div class="pic"><img src="img/buque-baixo.jpg" alt="Buquê de girassóis com alstroemérias e mosquitinho, papel de corações e fita preta com borda dourada" width="914" height="1400" loading="lazy"></div><span class="tag">Feito pra você...</span></div>
+   <div>
+    <h3>Girassóis com alstroemérias</h3>
+    <p class="verso">Sol e delicadeza no mesmo laço.</p>
+    <p class="d">Girassóis, alstroemérias e mosquitinho em papel de corações, com a fita preta de borda dourada.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site o buquê de girassóis com alstroemérias e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir este buquê</a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="frase" aria-label="Da casa">
+ <div class="wrap">
+  <p data-palavras>Flor bonita é a que chega com laço bem dado e um recado que diz: pensei em você.</p>
+  <small>Cestas&amp;Poesias · Hortolândia</small>
+ </div>
+</section>
+
+<section class="sec cestas" id="cestas">
+ <div class="wrap">
+  <div class="cab">
+   <h2>Cestas e caixas pra começar bem o dia de alguém.</h2>
+   <p class="lede">Café da manhã, frutas, chocolate, caneca: presente que se abre com calma e se divide com quem estiver perto.</p>
+  </div>
+  <div class="grade">
+   <article class="cx">
+    <div class="ft" data-entra="foto"><div class="pic"><img src="img/f2.jpg" alt="Cesta de vime com pães, frutas, suco, biscoitos e caixa de chocolates, com papel rosa" width="1300" height="1305" loading="lazy"></div><span class="tag">Um bom-dia pra você</span></div>
+    <h3>Cesta de café da manhã</h3>
+    <p>Pães, frutas, suco, biscoito e chocolate numa cesta de vime com laço rosa. Pra acordar alguém do jeito certo.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site a cesta de café da manhã e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir esta cesta</a>
+   </article>
+   <article class="cx">
+    <div class="ft" data-entra="foto"><div class="pic"><img src="img/f5.jpg" alt="Cesta com frutas, uvas, mamão, chocolates e uma orquídea, com laço dourado e vermelho" width="1050" height="1400" loading="lazy" style="object-position:50% 70%"></div><span class="tag">Saúde pra você</span></div>
+    <h3>Cesta de frutas com orquídea</h3>
+    <p>Frutas frescas, chocolates e uma orquídea no meio. Presente que dura muito depois da visita.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site a cesta de frutas com orquídea e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir esta cesta</a>
+   </article>
+   <article class="cx">
+    <div class="ft" data-entra="foto"><div class="pic"><img src="img/caixa-cima.jpg" alt="Caixa rosa com rosas, alstroemérias, bombons e balão de coração Eu Te Amo" width="1050" height="1400" loading="lazy" style="object-position:50% 45%"></div><span class="tag">Eu te amo, pra você</span></div>
+    <h3>Caixa com flores, bombom e balão</h3>
+    <p>Rosas, alstroemérias e uma caixinha de bombons, com o balão de coração "Eu te amo". Pra namorado, namorada, marido ou esposa.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site a caixa com flores, bombom e balão e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir esta caixa</a>
+   </article>
+   <article class="cx">
+    <div class="ft" data-entra="foto"><div class="pic"><img src="img/f3.jpg" alt="Caixa de madeira verde-água com duas canecas de bolinhas e pratos" width="1054" height="1400" loading="lazy" style="object-position:50% 62%"></div><span class="tag">Um mimo pra você</span></div>
+    <h3>Caixa com canecas</h3>
+    <p>Canecas na caixa de madeira, prontas pra presentear. Pro café de quem você quer bem.</p>
+    <a class="btn btn-ink" data-btn data-wa="Oi! Vi no site a caixa com canecas e quero saber o valor." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir esta caixa</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="fita" aria-hidden="true"></div>
+
+<section class="sec" id="loja">
+ <div class="wrap loja">
+  <div class="loja-fotos">
+   <div data-entra="foto"><div class="pic"><img src="img/fachada.jpg" alt="Fachada cor-de-rosa da Cestas&Poesias, com letreiro e calçada de ondas" width="1040" height="1300" loading="lazy"></div></div>
+   <div data-entra="foto"><div class="pic"><img src="img/loja-porta.jpg" alt="Corredor da loja com prateleiras de cestas embrulhadas com laços" width="1150" height="1680" loading="lazy"></div></div>
+  </div>
+  <div class="loja-txt" data-entra="sobe">
+   <h2>Passe na loja cor-de-rosa da Av. Brasil.</h2>
+   <p>Dá pra escolher o presente de perto, com calma, e sair com ele embrulhado. Quem não pode ir, pede pelo WhatsApp.</p>
+   <ol class="passos">
+    <li><b>1</b><span>Procure a fachada rosa com o letreiro Cestas&amp;Poesias, na Av. Brasil, 554.</span></li>
+    <li><b>2</b><span>Fica no Jardim Amanda I, em Hortolândia.</span></li>
+    <li><b>3</b><span>Aberto todos os dias, inclusive domingo de manhã.</span></li>
+   </ol>
+   <a class="btn btn-ink" data-btn href="https://www.google.com/maps/search/?api=1&amp;query=Cestas%20e%20Poesias%20Av.%20Brasil%2C%20554%20Hortol%C3%A2ndia" target="_blank" rel="noopener">Abrir no mapa</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec perto" aria-labelledby="perto-t">
+ <div class="wrap">
+  <div class="cab">
+   <h2 id="perto-t">O capricho mora no detalhe.</h2>
+   <p class="lede">O laço, a fita, o papel, a etiqueta. É o que faz o presente parecer pensado só pra uma pessoa.</p>
+  </div>
+  <div class="mosaico">
+   <div class="pic a" data-entra="foto"><img src="img/cesta-frutas.jpg" alt="Girassol de perto, com solidago" width="950" height="950" loading="lazy"></div>
+   <div class="pic b"><img src="img/caneca.jpg" alt="Caixinha de bombons ao lado de rosas cor-de-rosa" width="1000" height="900" loading="lazy"></div>
+   <div class="pic c"><img src="img/prateleira-alta.jpg" alt="Rosas cor-de-rosa e alstroemérias de perto" width="1000" height="900" loading="lazy"></div>
+   <div class="pic d"><img src="img/orquidea.jpg" alt="Laço de fita preta com borda dourada e etiqueta Feito pra você" width="1300" height="1000" loading="lazy" style="object-position:50% 30%"></div>
+   <div class="pic e"><img src="img/prateleira-meio.jpg" alt="Cestas embrulhadas em celofane com laços rosa e vermelhos na prateleira" width="850" height="850" loading="lazy"></div>
+   <div class="pic f"><img src="img/cesta-cima.jpg" alt="Pães e frutas na cesta de café da manhã" width="850" height="850" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="depoimentos">
+ <div class="wrap">
+  <div class="dep-top">
+   <h2>Quem compra, volta.</h2>
+   <div class="selo"><strong>4,9</strong><span><span class="est" aria-hidden="true">★★★★★</span><br>113 avaliações no Google</span></div>
+  </div>
+  <div class="deps">
+   <figure class="dep big" data-entra="sobe">
+    <blockquote>Compro buquês de flores com a Dona Maria há mais de um ano e só tenho elogios! Atendimento sempre impecável, muita atenção, carinho e capricho em cada detalhe. As flores são lindas e preparadas com muito bom gosto. É aquele tipo de lugar em que você compra uma vez e quer voltar sempre, porque sabe que será bem atendido. Parabéns pelo excelente trabalho! Recomendo de olhos fechados!</blockquote>
+    <cite>Di R. <span>· 5 estrelas no Google</span></cite>
+   </figure>
+   <figure class="dep">
+    <blockquote>Melhor lugar, quando namorava a distância eles que ajudavam meu marido a me fazer surpresas, tudo sempre muito lindo e caprichado</blockquote>
+    <cite>Jessica S. <span>· 5 estrelas no Google</span></cite>
+   </figure>
+   <figure class="dep">
+    <blockquote>Amo comprar lá, além de cestas incríveis, ganhei buquês lindos do meu esposo!! Trabalho nota 1000!</blockquote>
+    <cite>Sarah C. <span>· 5 estrelas no Google</span></cite>
+   </figure>
+   <figure class="dep">
+    <blockquote>Eu sou completamente apaixonada por essa loja, pelas pessoas. Tudo, todo amor e carinho que envolve esse lugar!! Tenho a maior honra de dizer que sou cliente de vocês e desejo todo o sucesso do mundo!! Te amo Maria<br>Você fez parte do melhor dia da minha vida e o meu buquê foi o mais lindo do mundooo</blockquote>
+    <cite>Andrielle M. <span>· 5 estrelas no Google</span></cite>
+   </figure>
+   <figure class="dep">
+    <blockquote>Atendimento acolhedor, a menina que me atendeu muito simpática e educada! Parabéns pelo atendimento</blockquote>
+    <cite>Karla V. <span>· 5 estrelas no Google</span></cite>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec pedido" id="pedido">
+ <div class="wrap ped">
+  <div>
+   <h2>Monte o pedido.</h2>
+   <p class="lede" style="margin-top:20px">Marque o que você quer, conte para quando é e toque em enviar. A mensagem sai pronta no WhatsApp da loja, (19) 99682-6159.</p>
+  </div>
+  <form data-pedido="5519996826159" data-oi="Oi! Vim pelo site da Cestas&Poesias e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="Qual o valor e o que vocês têm hoje?">
+   <fieldset><legend>O que vai ser?</legend>
+    <div class="ops">
+     <label><input type="checkbox" value="um buquê de rosas" checked>Buquê de rosas</label>
+     <label><input type="checkbox" value="um buquê de girassóis">Buquê de girassóis</label>
+     <label><input type="checkbox" value="um buquê de lírios">Buquê de lírios</label>
+     <label><input type="checkbox" value="uma cesta de café da manhã">Cesta de café da manhã</label>
+     <label><input type="checkbox" value="uma cesta de frutas">Cesta de frutas</label>
+     <label><input type="checkbox" value="uma caixa com flores e bombom">Caixa com flores e bombom</label>
+    </div>
+   </fieldset>
+   <label class="det" for="det">Algum detalhe? (opcional)</label>
+   <input id="det" type="text" maxlength="160" placeholder="Para quando, para quem, cor preferida">
+   <p data-msg aria-live="polite">Oi! Vim pelo site da Cestas&amp;Poesias e quero pedir um buquê de rosas. Qual o valor e o que vocês têm hoje?</p>
+   <a class="btn btn-mag" data-btn data-envia href="https://wa.me/5519996826159" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </form>
+ </div>
+</section>
+
+<section class="sec" id="duvidas">
+ <div class="wrap duv">
+  <h2 style="margin-bottom:clamp(32px,5vw,56px)">Dúvidas</h2>
+  <details><summary>Como faço o pedido?</summary><p>Escolha o presente aqui no site e toque em pedir: a conversa abre no WhatsApp (19) 99682-6159 com a mensagem pronta. Se preferir, passe na loja da Av. Brasil, 554.</p></details>
+  <details><summary>Quanto custa?</summary><p>O valor muda conforme as flores e o tamanho do presente. Pergunte no WhatsApp.</p></details>
+  <details><summary>Vocês levam até a pessoa?</summary><p>Pergunte no WhatsApp.</p></details>
+  <details><summary>Abre no domingo?</summary><p>Abre, das 9h às 13h. De segunda a sábado o horário está logo abaixo.</p></details>
+  <details><summary>Onde fica a loja?</summary><p>Av. Brasil, 554, Jardim Amanda I, Hortolândia. É a fachada cor-de-rosa com o letreiro Cestas&amp;Poesias.</p></details>
+ </div>
+</section>
+
+<section class="sec onde" id="onde">
+ <div class="wrap">
+  <p class="rua">Av. Brasil, <span>554.</span></p>
+  <div class="onde-g">
+   <div>
+    <p>Jardim Amanda I, Hortolândia, SP. A fachada é cor-de-rosa, com o letreiro Cestas&amp;Poesias em cima da porta.</p>
+    <div class="cta">
+     <a class="btn btn-paper" data-btn data-wa="Oi! Vim pelo site da Cestas&Poesias e quero fazer um pedido." href="https://wa.me/5519996826159" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+     <a class="btn btn-line" data-btn href="https://www.google.com/maps/search/?api=1&amp;query=Cestas%20e%20Poesias%20Av.%20Brasil%2C%20554%20Hortol%C3%A2ndia" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+   </div>
+   <ul class="horas" aria-label="Horário">
+    <li><span>Segunda</span><span>9h às 18h30</span></li>
+    <li><span>Terça a quinta</span><span>9h às 18h</span></li>
+    <li><span>Sexta</span><span>9h às 19h</span></li>
+    <li><span>Sábado</span><span>9h às 16h</span></li>
+    <li><span>Domingo</span><span>9h às 13h</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="fita" aria-hidden="true" style="margin-top:-48px;margin-bottom:48px"></div>
+ <div class="wrap">
+  <a class="marca" href="#topo"><b>Cestas<i>&amp;</i>Poesias</b><small>Floricultura · Presentes</small></a>
+  <p>Av. Brasil, 554 · Jardim Amanda I · Hortolândia<br>WhatsApp (19) 99682-6159 · <a href="https://www.instagram.com/cestasepoesias/" target="_blank" rel="noopener">@cestasepoesias</a></p>
+ </div>
+</footer>
+
+<a class="btn btn-mag fixo" data-btn data-wa="Oi! Vim pelo site da Cestas&Poesias e quero fazer um pedido." href="https://wa.me/5519996826159" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Pedir no WhatsApp</a>
+
+<script>
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/5519996826159?text='+encodeURIComponent(a.dataset.wa)});
+(function(){var f=document.querySelector('.fixo');function v(){var on=scrollY>700;f.classList.toggle('on',on);f.setAttribute('aria-hidden',on?'false':'true');f.tabIndex=on?0:-1}addEventListener('scroll',v,{passive:true});v()})();
+</script>
+<script src="kit.js" defer></script>
+</body></html>
